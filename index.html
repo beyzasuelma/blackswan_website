@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Black Swan Coffee</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff;
+  }
+
+  .top-banner {
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+  padding: 14px 0;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 15px;
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+}
+
+
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    background-color: #faefde;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .logo-container .logo {
+    height: 80px;
+    cursor: pointer;
+  }
+
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex: 1;
+    font-size: 18px;
+  }
+
+  .main-nav a, .main-nav .dropdown > a {
+    text-decoration: none;
+    color: #2c2c2c;
+    font-weight: 600;
+    padding: 12px 5px;
+  }
+
+  .main-nav .dropdown {
+    position: relative;
+  }
+
+  .main-nav .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    min-width: 120px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-size: 15px;
+  }
+
+  .main-nav .dropdown-content a {
+    display: block;
+    padding: 8px 10px;
+    color: #2c2c2c;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+  }
+
+  .main-nav .dropdown-content a:hover {
+    background-color: #f4e9d8;
+  }
+
+  .main-nav .dropdown:hover .dropdown-content {
+    display: block;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .search-box {
+    position: relative;
+  }
+
+  .search-box input {
+    padding: 6px 30px 6px 10px;
+    border: none;
+    border-bottom: 1px solid #555;
+    background: transparent;
+    outline: none;
+  }
+
+  .search-box i {
+    position: absolute;
+    right: 8px;
+    top: 7px;
+    color: #444;
+  }
+
+  .user-menu {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .user-menu i {
+    font-size: 20px;
+    color: #2c2c2c;
+    padding: 10px;
+  }
+
+  .user-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: white;
+    border: 1px solid #ccc;
+    width: 130px;
+    z-index: 999;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .user-dropdown a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #2c2c2c;
+  }
+
+  .user-dropdown a:hover {
+    background-color: #f4e9d8;
+  }
+
+  .user-menu:hover .user-dropdown {
+    display: block;
+  }
+
+  .cart-btn {
+    background-color: #2c2c2c;
+    color: white;
+    padding: 7px 12px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  .cart-btn i {
+    margin-right: 5px;
+  }
+
+  /* Slider */
+  .slider-container {
+    position: relative;
+    width: 750px;
+    max-width: 100%;
+    margin: 40px auto;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  }
+
+  .slider-wrapper {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+  }
+
+  .slide {
+    min-width: 100%;
+    height: auto;
+  }
+
+  .slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 26px;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.4);
+    border: none;
+    cursor: pointer;
+    padding: 10px 15px;
+    z-index: 10;
+    border-radius: 50%;
+  }
+
+  .slider-btn:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+
+  .prev {
+    left: 10px;
+  }
+
+  .next {
+    right: 10px;
+  }
+
+  img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+  }
+
+  /* Footer */
+  footer {
+    background-color: #faefde;
+    text-align: center;
+    padding: 30px 20px;
+    color: #2c2c2c;
+    margin-top: 60px;
+  }
+
+  footer h2 {
+    margin-bottom: 10px;
+    color: #1f1f1f;
+  }
+
+  footer p {
+    margin: 5px 0;
+  }
+
+
+
+
+
+
+  .info-container {
+      background-color: #faefde; /* Arka plan rengi */
+      padding: 20px; /* İçerik için boşluk */
+      text-align: center; /* Metni ortala */
+       
+    }
+
+    .info-container h2 {
+      color: #633e05; /* Başlık rengi */
+      margin-bottom: 10px; /* Başlık altındaki boşluk */
+    }
+
+    .info-container p {
+      color: #333; /* Metin rengi */
+      margin-bottom: 15px; /* Paragraflar arası boşluk */
+    }
+
+    .info-container a {
+      color: #11724d; /* Bağlantı rengi */
+      text-decoration: none; /* Alt çizgiyi kaldır */
+    }
+
+    .info-container a:hover {
+      text-decoration: underline; /* Üzerine gelindiğinde alt çizgi ekle */
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-banner">BLACK SWAN</div>
+
+
+  <header>
+    <div class="logo-container">
+      <a href="index.html">
+        <img src="images/blackswanlogo.jpg" alt="Black Swan Coffee Logo" class="logo">
+      </a>
+    </div>
+
+    <nav class="main-nav">
+      <a href="tatli.html">Tatlı</a>
+      <a href="cay.html">Çay</a>
+      <div class="dropdown">
+        <a href="#">Kahve</a>
+        <div class="dropdown-content">
+          <a href="soguk_kahve.html">Soğuk Kahveler</a>
+          <a href="sicak_kahve.html">Sıcak Kahveler</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="nav-right">
+      <div class="search-box">
+        <input type="text" placeholder="Ara...">
+        <i class="fa fa-search"></i>
+      </div>
+
+      <div class="user-menu">
+        <i class="fa-regular fa-user"></i>
+        <div class="user-dropdown">
+          <a href="uye_girisi.html">Üye Girişi</a>
+          <a href="kayitol.html">Kayıt ol</a>
+        </div>
+      </div>
+
+      <a href="sepetim.html" class="cart-btn"><i class="fa-solid fa-bag-shopping"></i> Sepetim</a>
+    </div>
+  </header>
+
+  <!-- Slider -->
+  <div class="slider-container">
+    <div class="slider-wrapper" id="sliderWrapper">
+      <img src="images/blcswn1.jpg" class="slide" alt="Black Swan 1">
+      <img src="images/blcswn3.png" class="slide" alt="Black Swan 2">
+      <img src="images/blcswn2.png" class="slide" alt="Black Swan 3">
+    </div>
+    <button class="slider-btn prev" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="slider-btn next" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <!-- Footer -->
+  <div class="info-container">
+    <div class="row">
+      <div class="col-md-4">
+        <h2>Hakkımızda</h2>
+        <p>Black Swan Coffee, özel harmanlarımızla sizi benzersiz kahve deneyimlerine davet ediyor</p>
+      </div>
+      <div class="col-md-4">
+        <h2>İletişim</h2>
+        <p>Bize ulaşmak için: <a href="mailto:info@example.com">info@example.com</a></p>
+      </div>
+      <div class="col-md-4">
+        <h2>Sosyal Medya Hesaplarımız</h2>
+        <p>
+          <a href="https://facebook.com" target="_blank">Facebook</a> |
+          <a href="https://instagram.com" target="_blank">Instagram</a> |
+          <a href="https://twitter.com" target="_blank">Twitter</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slider = document.getElementById('sliderWrapper');
+    const totalSlides = document.querySelectorAll('.slide').length;
+    let currentIndex = 0;
+
+    function updateSlider() {
+      slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateSlider();
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+      updateSlider();
+    }
+  </script>
+
+</body>
+</html>

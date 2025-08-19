@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Black Swan Coffee</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff;
+  }
+  
+  .top-banner {
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+  padding: 14px 0;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 15px;
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+}
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    background-color: #faefde;
+    border-bottom: 1px solid #ccc;
+  }
+  
+  .logo-container .logo {
+    height: 80px;
+    cursor: pointer;
+  }
+  
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex: 1;
+    font-size: 18px;
+  }
+  
+  .main-nav a, .main-nav .dropdown > a {
+    text-decoration: none;
+    color: #2c2c2c;
+    font-weight: 600;
+    position: relative;
+    padding: 12px 5px;
+  }
+  
+  .main-nav .dropdown {
+    position: relative;
+  }
+  
+  .main-nav .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    min-width: 120px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-size: 15px;
+  }
+  
+  .main-nav .dropdown-content a {
+    display: block;
+    padding: 8px 10px;
+    color: #2c2c2c;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.3s ease;
+  }
+  
+  .main-nav .dropdown-content a:hover {
+    background-color: #f4e9d8;
+  }
+  
+  .main-nav .dropdown:hover .dropdown-content {
+    display: block;
+  }
+  
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .search-box {
+    position: relative;
+  }
+  
+  .search-box input {
+    padding: 6px 30px 6px 10px;
+    border: none;
+    border-bottom: 1px solid #555;
+    background: transparent;
+    outline: none;
+  }
+  
+  .search-box i {
+    position: absolute;
+    right: 8px;
+    top: 7px;
+    color: #444;
+  }
+  
+  .user-menu {
+    position: relative;
+    cursor: pointer;
+  }
+  
+  .user-menu i {
+    font-size: 20px;
+    color: #2c2c2c;
+    padding: 10px;
+  }
+  
+  .user-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: white;
+    border: 1px solid #ccc;
+    width: 130px;
+    z-index: 999;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  .user-dropdown a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #2c2c2c;
+    transition: background-color 0.3s ease;
+  }
+  
+  .user-dropdown a:hover {
+    background-color: #f4e9d8;
+  }
+  
+  .user-menu:hover .user-dropdown {
+    display: block;
+  }
+  
+  .cart-btn {
+    background-color: #2c2c2c;
+    color: white;
+    padding: 7px 12px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 15px;
+  }
+  
+  .cart-btn i {
+    margin-right: 5px;
+  }
+
+
+
+
+  .container {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.form-wrapper {
+  text-align: center;
+}
+
+.header {
+  margin-bottom: 20px;
+}
+
+.header i {
+  font-size: 20px;
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+input[type="yazi"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+.form-group i {
+  position: relative;
+  top: -30px;
+  left: 270px; 
+  cursor: pointer;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.buttonbar {
+  background-color: #007bff;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.buttonbar:last-child {
+  background-color: #28a745;
+}
+
+</style>
+</head>
+
+<body>
+
+  <div class="top-banner">BLACK SWAN</div>
+
+  <header>
+    <div class="logo-container">
+      <a href="index.html">
+        <img src="images/blackswanlogo.jpg" alt="Black Swan Coffee Logo" class="logo">
+      </a>
+    </div>
+
+    <nav class="main-nav">
+      <a href="tatli.html">Tatlı</a>
+      <a href="cay.html">Çay</a>
+      <div class="dropdown">
+        <a href="#">Kahve</a>
+        <div class="dropdown-content">
+          <a href="soguk_kahve.html">Soğuk Kahveler</a>
+          <a href="sicak_kahve.html">Sıcak Kahveler</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="nav-right">
+      <div class="search-box">
+        <input type="text" placeholder="Ara...">
+        <i class="fa fa-search"></i>
+      </div>
+
+      <div class="user-menu">
+        <i class="fa-regular fa-user"></i>
+        <div class="user-dropdown">
+          <a href="uye_girisi.html">Üye Girişi</a>
+          <a href="kayitol.html">Kayıt ol</a>
+        </div>
+      </div>
+
+      <a href="sepetim.html" class="cart-btn"><i class="fa-solid fa-bag-shopping"></i> Sepetim</a>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+        <div class="form-wrapper">
+          <div class="header">
+            
+    <h3>ÜYE GİRİŞİ</h3>
+
+    <form>
+      <div class="form-group">
+        <label for="username">Kullanıcı Adı/E-Posta</label>
+        <input type="yazi" id="username" placeholder="E-posta adresinizi giriniz">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Şifre</label>
+        <input type="password" id="password" placeholder="Şifrenizi giriniz">
+        <i class="fas fa-eye-slash"></i> 
+      </div>
+
+      <div class="remember-me">
+        <input type="checkbox" id="remember">
+        <label for="remember">Beni Hatırla</label>
+      </div>
+
+      <a href="#">Şifremi Unuttum</a>
+
+      <button type="submit" class="buttonbar">GİRİŞ YAP</button>
+      <a href="kayitol.html"><kayitol class="html"></kayitol><button type="button" class="buttonbar">KAYIT OL</button></a>
+    </form>
+  </div>
+</div>
+</nav>
+
+</body>
+</html>
